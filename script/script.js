@@ -3,13 +3,13 @@ const paper = "paper";
 const scissors = "scissors";
 
 function player_input () {
-    let ask = prompt();
-    let answer = ask.toLowerCase();
-    while (answer != rock && answer != paper && answer != scissors) {
-        ask = prompt("Wrong input, try again.");
-        if (ask === null) continue 
-        answer = ask.toLowerCase()
+    let answer;
+    do {
+        const ask = prompt("Choose Rock, Paper or Scissors:");
+        if (ask === null) continue; // to skip the rest of the loop in case of a null input and checks the condition to either repeat or return answer.
+        answer = ask.toLowerCase(); // lowercasing the input 
     }
+        while (answer !== rock && answer !== paper && answer !== scissors)
     return answer;
 }
 function computer_input () {
@@ -53,4 +53,4 @@ function game_rounds (result) {
     }
 }
 
-game_rounds(comparison(player_input(), computer_input()));
+console.log(game_rounds(comparison(player_input(), computer_input())));
